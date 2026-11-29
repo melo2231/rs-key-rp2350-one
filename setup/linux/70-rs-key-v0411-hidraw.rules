@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# The v0.4.11 PID is shared by prototypes. Match the release's USB serial too.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="0001", ATTRS{serial}=="rs-key-0001", TAG+="uaccess"

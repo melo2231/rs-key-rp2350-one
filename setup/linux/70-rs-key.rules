@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# RS-Key USB identity allocated by pid.codes.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="f1d2", TAG+="uaccess"
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="1209", ATTR{idProduct}=="f1d2", TAG+="uaccess"
