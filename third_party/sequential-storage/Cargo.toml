@@ -49,7 +49,7 @@ _test = [
     "std",
     "arrayvec",
     "alloc",
-    "heapless",
+    "heapless-09",
 ]
 alloc = ["defmt?/alloc"]
 arrayvec = ["dep:arrayvec"]

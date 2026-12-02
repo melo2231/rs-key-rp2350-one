@@ -38,6 +38,12 @@ tag: the USB `bcdDevice` build counter (bumped on every behavior change), and
 
 ## [Unreleased]
 
+### Security
+
+- Use Curve25519-Dalek 5.1.0 through Dalek 3 to fix RUSTSEC-2026-0620.
+  Resolve fixed heapless versions across the build and replace the yanked
+  wnaf version (bcdDevice `0x0BED` → `0x0BEE`).
+
 ### Fixed
 
 - Repair CI coverage cache keys for combined profiles, use Nix's libclang for

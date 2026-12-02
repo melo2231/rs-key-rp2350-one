@@ -1,4 +1,4 @@
-# Local changes to sequential-storage 8.0.0, confined to src/{map,lib,item}.rs and src/cache/mod.rs.
+# Local changes to sequential-storage 8.0.0, in Cargo.toml, src/{map,lib,item}.rs and src/cache/mod.rs.
 # The root, fuzz and emulator workspaces all use these exact vendored files.
 #
 # 1. Warm key pointers only after a complete scan; propagate read refusals.
@@ -18,8 +18,21 @@
 #
 # 10. Allow the composite cache constructor in const static store initializers.
 #     The cache fields and runtime behavior are unchanged.
+# 11. Use the heapless 0.9 codec in the emulator and fuzz-test feature.
 #
 # Regenerate against pristine crates.io 8.0.0 sources; preserve CRLF.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -49,7 +49,7 @@
+     "std",
+     "arrayvec",
+     "alloc",
+-    "heapless",
++    "heapless-09",
+ ]
+ alloc = ["defmt?/alloc"]
+ arrayvec = ["dep:arrayvec"]
 
 --- a/src/map.rs
 +++ b/src/map.rs

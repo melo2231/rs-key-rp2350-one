@@ -8,8 +8,9 @@ Turn a Waveshare RP2350-One into a USB security key for FIDO2 and WebAuthn
 passkeys. RS-Key also supports hardware-backed SSH keys, OpenPGP, PIV and
 OATH TOTP/HOTP through compatible host tools.
 
-This repository packages [RS-Key at `fe475aff`](https://github.com/TheMaxMur/RS-Key/commit/fe475aff71a77141b03620d7f2d36c32b5105a82)
-and the matching `board-waveshare-one` firmware built by upstream GitHub Actions.
+This repository is based on [RS-Key at `fe475aff`](https://github.com/TheMaxMur/RS-Key/commit/fe475aff71a77141b03620d7f2d36c32b5105a82).
+The bundled `board-waveshare-one` UF2 was built by upstream GitHub Actions at
+that commit. The current source tree includes newer Rust dependencies.
 Windows detected the board as `RS-Key Security Key` after flashing this image.
 The same UF2 can be flashed from Linux.
 
@@ -92,9 +93,9 @@ account settings. [RS-Key AAGUID and metadata](docs/guides/aaguid-metadata.md)
 
 ## Source and license
 
-The firmware source comes from TheMaxMur/RS-Key at commit
+The firmware is based on TheMaxMur/RS-Key commit
 `fe475aff71a77141b03620d7f2d36c32b5105a82`. This package adds board setup
-documentation, Linux udev rules and the matching upstream CI image.
+documentation, Linux udev rules, dependency updates and the original CI image.
 [Upstream README](README.upstream.md)
 
 RS-Key is distributed under [AGPL-3.0-only](LICENSE). See the original

@@ -8,8 +8,9 @@
 по passkey через FIDO2 и WebAuthn. RS-Key также поддерживает аппаратные
 SSH-ключи, OpenPGP, PIV и коды OATH TOTP/HOTP через совместимые программы.
 
-В репозитории собраны [исходники RS-Key из коммита `fe475aff`](https://github.com/TheMaxMur/RS-Key/commit/fe475aff71a77141b03620d7f2d36c32b5105a82)
-и соответствующий образ `board-waveshare-one` из GitHub Actions проекта RS-Key.
+Репозиторий основан на [RS-Key из коммита `fe475aff`](https://github.com/TheMaxMur/RS-Key/commit/fe475aff71a77141b03620d7f2d36c32b5105a82).
+Образ `board-waveshare-one` в комплекте собран из этого коммита в GitHub
+Actions проекта RS-Key. В текущих исходниках обновлены зависимости Rust.
 После прошивки Windows распознала плату как `RS-Key Security Key`.
 Этот же UF2 можно записать из Linux.
 
@@ -94,9 +95,9 @@ PicoForge умеет менять имя устройства по USB. Сайт
 
 ## Исходники и лицензия
 
-Исходный код прошивки взят из TheMaxMur/RS-Key, коммит
-`fe475aff71a77141b03620d7f2d36c32b5105a82`. В комплект добавлены инструкции
-для платы, правила udev для Linux и образ из соответствующей сборки CI.
+Прошивка основана на коммите TheMaxMur/RS-Key
+`fe475aff71a77141b03620d7f2d36c32b5105a82`. Здесь добавлены инструкции
+для платы, правила udev для Linux, обновления зависимостей и исходный образ CI.
 [Исходный README](README.upstream.md)
 
 RS-Key распространяется под лицензией [AGPL-3.0-only](LICENSE). Авторы и
