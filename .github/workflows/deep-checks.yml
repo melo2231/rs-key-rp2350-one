@@ -94,33 +94,11 @@
 name: deep-checks
 
 on:
-  schedule:
-    - cron: "17 5 * * *" # 05:17 UTC daily
-    - cron: "41 5 * * 0" # 05:41 UTC Sunday — the weeks-scale rows
   workflow_dispatch:
     inputs:
       fuzz_seconds:
         description: seconds of fuzzing per target
         default: "120"
-  push:
-    branches: [main]
-    paths:
-      [
-        ".github/workflows/deep-checks.yml",
-        ".github/workflows/fuzz.yml",
-        "nix/devshells.nix",
-        "nix/firmware.nix",
-        "scripts/fuzz-coverage.sh",
-        "scripts/fuzz-all.sh",
-        "scripts/mcdc.sh",
-        "scripts/miri-all.sh",
-        "fuzz/Cargo.toml",
-        "scripts/mutants-all.sh",
-        "scripts/comutate.py",
-        "scripts/kani.sh",
-        "third_party/mcdc-supercov-*.patch",
-        "formal/**",
-      ]
 
 permissions:
   contents: read

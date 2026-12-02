@@ -14,6 +14,23 @@ Actions проекта RS-Key. В текущих исходниках обнов
 После прошивки Windows распознала плату как `RS-Key Security Key`.
 Этот же UF2 можно записать из Linux.
 
+## Сборка прошивки для RP2350-One
+
+Открой последний успешный запуск **RP2350-One firmware** в [GitHub Actions](https://github.com/melo2231/rs-key-rp2350-one/actions/workflows/build-rp2350-one.yml).
+Скачай артефакт нужного коммита с файлами `rs-key-waveshare-one.uf2` и
+`SHA256SUMS`. При сборке компонуются обе части прошивки TrustZone, а готовый
+UF2 проверяется перед загрузкой.
+
+Для локальной сборки в Linux с Nix выполни:
+
+```sh
+nix develop -c env BOARD=waveshare-one bash scripts/build.sh
+```
+
+Готовый файл появится в `target/trustzone/combined.uf2`. Сборка для платы
+запускается при пуше и pull request в `main`. Исходные CI, публикация Pages
+и исследовательские проверки доступны отдельно для ручного запуска.
+
 ## Как прошить плату
 
 Если на плате уже есть ключи доступа, перед обновлением сохрани резервную

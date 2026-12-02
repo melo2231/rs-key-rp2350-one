@@ -4,8 +4,6 @@
 name: fuzz
 
 on:
-  push:
-    branches: [develop]
   workflow_call:
     inputs:
       fuzz_seconds:

@@ -21,15 +21,6 @@
 name: pages
 
 on:
-  push:
-    branches: [main, develop]
-    paths:
-      - "docs/**"
-      - "book.toml"
-      - ".github/workflows/pages.yml"
-      - "scripts/pages/**"
-    tags:
-      - "v*"
   workflow_dispatch:
 
 permissions:

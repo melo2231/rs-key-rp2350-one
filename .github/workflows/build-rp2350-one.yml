@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 RS-Key contributors
+
+name: RP2350-One firmware
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rp2350-one-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and verify RP2350-One UF2
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
+
+      - uses: nix-community/cache-nix-action@7df957e333c1e5da7721f60227dbba6d06080569 # v7.0.2
+        with:
+          primary-key: nix-${{ runner.os }}-${{ hashFiles('flake.lock') }}
+          restore-prefixes-first-match: nix-${{ runner.os }}-
+
+      - name: Check formatting and workflow syntax
+        run: |
+          nix develop -c cargo fmt --all -- --check
+          nix develop -c actionlint -no-color -oneline
+
+      - name: Build Secure and Non-secure firmware
+        run: nix develop -c env BOARD=waveshare-one bash scripts/build.sh
+
+      - name: Test FIDO, cryptography and storage
+        run: >-
+          nix develop -c cargo test --locked --target x86_64-unknown-linux-gnu
+          -p rsk-ec -p rsk-fido -p rsk-openpgp -p rsk-piv -p rsk-fs -p rsk-store
+
+      - name: Audit the locked dependencies
+        run: |
+          for lockfile in Cargo.lock tools/emu/Cargo.lock tools/tui/Cargo.lock fuzz/Cargo.lock; do
+            nix develop -c cargo audit --file "$lockfile"
+          done
+          nix develop -c cargo deny check -D unused-wrapper
+          nix develop -c cargo vet --locked
+
+      - name: Verify and package the UF2
+        run: |
+          nix develop -c picotool info -a target/trustzone/combined.uf2
+          mkdir -p artifacts
+          cp target/trustzone/combined.uf2 artifacts/rs-key-waveshare-one.uf2
+          cd artifacts
+          sha256sum rs-key-waveshare-one.uf2 > SHA256SUMS
+          sha256sum --check SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rs-key-waveshare-one-${{ github.sha }}
+          path: |
+            artifacts/rs-key-waveshare-one.uf2
+            artifacts/SHA256SUMS
+          if-no-files-found: error

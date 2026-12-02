@@ -26,9 +26,6 @@ name: codeql
 
 on:
   workflow_dispatch:
-  push:
-    branches: [develop]
-  pull_request:
 
 # Deny by default at the workflow level; the job below grants exactly the two
 # scopes CodeQL needs. `actions: read` is not one of them — code scanning only

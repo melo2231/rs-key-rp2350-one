@@ -44,22 +44,24 @@ No Nix? `rust-toolchain.toml` pins the toolchain, target and components for
 rustup, and you're on your own for picotool, gitleaks and the Python
 dependencies. It works; it's just more moving parts to keep in sync.
 
-## The gate
+## Build checks
+
+Pushes and pull requests to `main` run the RP2350-One firmware workflow. It
+builds the combined TrustZone image, runs the host tests for the key and its
+storage, audits Rust dependencies, and uploads a UF2 with its SHA-256 checksum.
+
+The upstream checks are available for manual use:
 
 ```sh
-./scripts/check.sh            # every commit
-./scripts/check-assurance.sh  # once, before opening the pull request
+./scripts/check.sh
+./scripts/check-assurance.sh  # requires the original upstream evidence history
 ```
 
-Everything that has to be green before a merge. The first: rustfmt, clippy
+The first runs rustfmt, Clippy
 twice (embedded and host-test profiles), the host test suite, the fips-profile
 test flavor, both firmware images, the rsk-wipe image, cargo-audit, cargo-deny,
-gitleaks. The second: the TLA+ plumbing and the registries held against the
-prose, with their tables. CI runs `check.sh` and `check-assurance.sh` as
-separate jobs on every pull request (`.github/workflows/ci.yml`), so both green
-locally means green on the PR. The second goes red only when a model, a
-registry, a generated page, or code they cite or count moves: run it once
-before opening the PR, not on every commit.
+gitleaks. The second checks the TLA+ plumbing and assurance registries.
+The original `ci` workflow runs both scripts when dispatched manually.
 
 The default host target is `aarch64-apple-darwin` because that's where
 development happens; on Linux run `HOST_TARGET=x86_64-unknown-linux-gnu
@@ -220,8 +222,8 @@ are Mermaid code blocks. Preview and check them from the dev shell:
 ./scripts/docs.sh check     # build + offline broken-link check (run before a docs PR)
 ```
 
-Keep the README short — it's the entry point; put detail in `docs/` and link to
-it. The site deploys on push to `main` via `.github/workflows/pages.yml`.
+Keep the README short. Put details in `docs/` and link to them. The Pages
+workflow can be run manually after GitHub Pages is configured.
 
 ## Commits and PRs
 

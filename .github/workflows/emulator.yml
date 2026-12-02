@@ -28,11 +28,7 @@
 name: emulator
 
 on:
-  push:
-    branches: [main, develop]
-  pull_request:
-  schedule:
-    - cron: "20 4 * * *" # 04:20 UTC daily, clear of deep-checks at 05:17
+  workflow_dispatch:
 
 permissions:
   contents: read

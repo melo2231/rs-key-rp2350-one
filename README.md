@@ -14,6 +14,23 @@ that commit. The current source tree includes newer Rust dependencies.
 Windows detected the board as `RS-Key Security Key` after flashing this image.
 The same UF2 can be flashed from Linux.
 
+## Build the RP2350-One firmware
+
+Open the latest successful **RP2350-One firmware** run in [GitHub Actions](https://github.com/melo2231/rs-key-rp2350-one/actions/workflows/build-rp2350-one.yml).
+Download the artifact for that commit. It contains `rs-key-waveshare-one.uf2`
+and `SHA256SUMS`. The build links both TrustZone firmware stages and checks the
+resulting UF2 before uploading it.
+
+To build locally in the Linux Nix development shell, run:
+
+```sh
+nix develop -c env BOARD=waveshare-one bash scripts/build.sh
+```
+
+The output is `target/trustzone/combined.uf2`. The board workflow runs on
+pushes and pull requests to `main`. The upstream CI, Pages deployment and
+research workflows are available separately for manual use.
+
 ## Flash the board
 
 If your board already stores credentials, keep a backup or another sign-in
